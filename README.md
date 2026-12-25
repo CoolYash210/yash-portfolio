@@ -19,7 +19,7 @@ software engineer from Delhi, India.
 - About section with quick facts
 - Skills grid — JavaScript, Python, Kotlin, n8n Automation, AI Tools, HTML & CSS
 - Projects grid with live-demo and source-code links for every project
-- Contact section linking GitHub and LinkedIn
+- Contact section linking GitHub
 - Scroll-reveal animations (IntersectionObserver), smooth scrolling
 - Dark modern theme, fully mobile responsive with hamburger nav
 - Respects `prefers-reduced-motion`
@@ -41,4 +41,3 @@ To publish with GitHub Pages: push this repo, then enable
 ## 📬 Connect
 
 - GitHub: https://github.com/CoolYash210
-- LinkedIn: https://www.linkedin.com/in/yash-sharma-customer-support/

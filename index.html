@@ -44,7 +44,7 @@
     box-shadow:0 6px 20px rgba(110,168,254,.35);transition:transform .2s;
   }
   .nav-cta:hover{transform:translateY(-1px)}
-  .burger{display:none;background:none;border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:20px;padding:6px 12px;cursor:pointer}
+  .burger{display:none;min-width:44px;min-height:44px;background:none;border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:20px;padding:6px 12px;cursor:pointer}
 
   /* ---------- Hero ---------- */
   .hero{padding:160px 0 90px;text-align:center;position:relative}
@@ -81,6 +81,7 @@
 
   /* ---------- Sections ---------- */
   section{padding:80px 0}
+  section[id],header[id]{scroll-margin-top:76px}
   .sec-head{text-align:center;margin-bottom:44px}
   .sec-head .kicker{color:var(--accent);font-weight:900;letter-spacing:.14em;text-transform:uppercase;font-size:13px}
   .sec-head h2{font-size:clamp(30px,5vw,44px);font-weight:900;margin-top:8px}
@@ -99,7 +100,7 @@
   .fact-list b{text-align:right}
 
   /* Skills */
-  .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:20px}
   .skill-card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--border);border-radius:var(--radius);padding:26px;transition:transform .25s,border-color .25s}
   .skill-card:hover{transform:translateY(-5px);border-color:rgba(110,168,254,.5)}
   .skill-icon{font-size:34px;margin-bottom:12px}
@@ -109,7 +110,7 @@
   .tag{font-size:12.5px;font-weight:800;padding:5px 12px;border-radius:999px;background:rgba(110,168,254,.12);border:1px solid rgba(110,168,254,.35);color:#bcd6ff}
 
   /* Projects */
-  .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+  .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:22px}
   .project{
     background:linear-gradient(180deg,var(--card2),var(--card));
     border:1px solid var(--border);border-radius:var(--radius);padding:28px;
@@ -121,7 +122,7 @@
   .project p{color:var(--muted);font-size:15px;flex:1}
   .project .tags{margin:16px 0 20px}
   .project-links{display:flex;gap:12px}
-  .project-links a{font-weight:900;font-size:15px}
+  .project-links a{font-weight:900;font-size:15px;padding:10px 4px}
   .project-links a.live{color:#7ef0c3}
   .project-links a:hover{text-decoration:underline}
 
@@ -144,6 +145,7 @@
       background:rgba(7,11,22,.97);padding:20px;gap:18px;border-bottom:1px solid var(--border);
     }
     .nav-links.open{display:flex}
+    .nav-links a{padding:10px 4px}
     .burger{display:block}
     .hero{padding:130px 0 70px}
     section{padding:60px 0}
@@ -373,10 +375,9 @@
     <div class="contact-box reveal">
       <h2>Let's connect 🤝</h2>
       <p>I'm looking for internships and opportunities where I can grow as a software engineer.
-        Check my code on GitHub or connect with me on LinkedIn.</p>
+        Explore my code and live projects on GitHub.</p>
       <div class="contact-btns">
         <a class="btn btn-primary" href="https://github.com/CoolYash210" target="_blank" rel="noopener">🐙 GitHub</a>
-        <a class="btn btn-ghost" href="https://www.linkedin.com/in/yash-sharma-customer-support/" target="_blank" rel="noopener">💼 LinkedIn</a>
       </div>
     </div>
   </div>
