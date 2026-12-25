@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yash Sharma — Aspiring Software Engineer | BCA (AI &amp; ML)</title>
+<meta name="description" content="Portfolio of Yash Sharma, BCA (AI & ML) student and aspiring software engineer from Delhi, India. Browser games, web apps and AI automations built with JavaScript, Python, Kotlin and n8n.">
+<style>
+  :root{
+    --bg:#070b16; --bg2:#0b1120; --card:#101828; --card2:#141f36;
+    --text:#e8eefc; --muted:#9fb0d0; --accent:#6ea8fe; --accent2:#a78bfa;
+    --accent3:#34d399; --border:rgba(148,178,255,.16);
+    --radius:18px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;
+    background:
+      radial-gradient(900px 500px at 85% -5%,rgba(110,168,254,.20),transparent 60%),
+      radial-gradient(800px 500px at -10% 30%,rgba(167,139,250,.16),transparent 60%),
+      radial-gradient(700px 500px at 110% 85%,rgba(52,211,153,.12),transparent 60%),
+      linear-gradient(180deg,var(--bg),var(--bg2));
+    color:var(--text); line-height:1.6; overflow-x:hidden;
+  }
+  a{color:var(--accent);text-decoration:none}
+  .wrap{width:min(1100px,92%);margin:0 auto}
+
+  /* ---------- Nav ---------- */
+  nav{
+    position:fixed;inset:0 0 auto 0;z-index:50;
+    background:rgba(7,11,22,.72);backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;padding:14px 0}
+  .logo{font-size:20px;font-weight:900;letter-spacing:.02em;color:var(--text)}
+  .logo span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .nav-links{display:flex;gap:26px;align-items:center}
+  .nav-links a{color:var(--muted);font-weight:700;font-size:15px;transition:color .2s}
+  .nav-links a:hover{color:var(--text)}
+  .nav-cta{
+    background:linear-gradient(90deg,var(--accent),var(--accent2));
+    color:#fff!important;padding:9px 18px;border-radius:999px;
+    box-shadow:0 6px 20px rgba(110,168,254,.35);transition:transform .2s;
+  }
+  .nav-cta:hover{transform:translateY(-1px)}
+  .burger{display:none;background:none;border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:20px;padding:6px 12px;cursor:pointer}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:160px 0 90px;text-align:center;position:relative}
+  .badge{
+    display:inline-block;padding:7px 16px;border-radius:999px;font-size:13px;font-weight:800;
+    background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.4);color:#7ef0c3;
+    animation:fadeUp .7s ease both;
+  }
+  .hero h1{
+    font-size:clamp(42px,8vw,78px);font-weight:900;line-height:1.08;margin:22px 0 10px;
+    animation:fadeUp .7s .1s ease both;
+  }
+  .hero h1 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2),var(--accent3));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero .role{font-size:clamp(18px,3.4vw,26px);font-weight:800;color:var(--muted);animation:fadeUp .7s .2s ease both}
+  .hero .role b{color:var(--text)}
+  .hero p.lead{max-width:640px;margin:20px auto 0;color:var(--muted);font-size:17px;animation:fadeUp .7s .3s ease both}
+  .hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:34px;animation:fadeUp .7s .4s ease both}
+  .btn{
+    display:inline-block;padding:14px 30px;border-radius:999px;font-weight:900;font-size:16px;
+    transition:transform .2s,box-shadow .2s;
+  }
+  .btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;box-shadow:0 10px 28px rgba(110,168,254,.4)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 34px rgba(110,168,254,.5)}
+  .btn-ghost{background:rgba(255,255,255,.05);border:1px solid var(--border);color:var(--text)}
+  .btn-ghost:hover{transform:translateY(-2px);background:rgba(255,255,255,.09)}
+  .hero-stats{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-top:52px;animation:fadeUp .7s .5s ease both}
+  .stat{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px 28px;min-width:150px}
+  .stat b{font-size:30px;display:block;line-height:1.1}
+  .stat span{color:var(--muted);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+
+  @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.visible{opacity:1;transform:none}
+
+  /* ---------- Sections ---------- */
+  section{padding:80px 0}
+  .sec-head{text-align:center;margin-bottom:44px}
+  .sec-head .kicker{color:var(--accent);font-weight:900;letter-spacing:.14em;text-transform:uppercase;font-size:13px}
+  .sec-head h2{font-size:clamp(30px,5vw,44px);font-weight:900;margin-top:8px}
+  .sec-head p{color:var(--muted);max-width:600px;margin:12px auto 0}
+
+  /* About */
+  .about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:26px;align-items:stretch}
+  .card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--border);border-radius:var(--radius);padding:30px}
+  .card h3{font-size:21px;margin-bottom:12px}
+  .card p{color:var(--muted);margin-bottom:14px}
+  .card p:last-child{margin-bottom:0}
+  .fact-list{list-style:none}
+  .fact-list li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px dashed var(--border)}
+  .fact-list li:last-child{border-bottom:none}
+  .fact-list span{color:var(--muted);font-weight:700}
+  .fact-list b{text-align:right}
+
+  /* Skills */
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+  .skill-card{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--border);border-radius:var(--radius);padding:26px;transition:transform .25s,border-color .25s}
+  .skill-card:hover{transform:translateY(-5px);border-color:rgba(110,168,254,.5)}
+  .skill-icon{font-size:34px;margin-bottom:12px}
+  .skill-card h3{font-size:19px;margin-bottom:8px}
+  .skill-card p{color:var(--muted);font-size:15px}
+  .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .tag{font-size:12.5px;font-weight:800;padding:5px 12px;border-radius:999px;background:rgba(110,168,254,.12);border:1px solid rgba(110,168,254,.35);color:#bcd6ff}
+
+  /* Projects */
+  .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+  .project{
+    background:linear-gradient(180deg,var(--card2),var(--card));
+    border:1px solid var(--border);border-radius:var(--radius);padding:28px;
+    display:flex;flex-direction:column;transition:transform .25s,border-color .25s,box-shadow .25s;
+  }
+  .project:hover{transform:translateY(-6px);border-color:rgba(167,139,250,.55);box-shadow:0 18px 40px rgba(0,0,0,.45)}
+  .project .emoji{font-size:40px;margin-bottom:14px}
+  .project h3{font-size:21px;margin-bottom:8px}
+  .project p{color:var(--muted);font-size:15px;flex:1}
+  .project .tags{margin:16px 0 20px}
+  .project-links{display:flex;gap:12px}
+  .project-links a{font-weight:900;font-size:15px}
+  .project-links a.live{color:#7ef0c3}
+  .project-links a:hover{text-decoration:underline}
+
+  /* Contact */
+  .contact-box{
+    text-align:center;background:linear-gradient(135deg,rgba(110,168,254,.16),rgba(167,139,250,.16));
+    border:1px solid var(--border);border-radius:24px;padding:56px 28px;
+  }
+  .contact-box h2{font-size:clamp(28px,5vw,42px);font-weight:900}
+  .contact-box p{color:var(--muted);max-width:560px;margin:16px auto 0}
+  .contact-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+
+  footer{border-top:1px solid var(--border);padding:30px 0;text-align:center;color:var(--muted);font-size:14px}
+  footer b{color:var(--text)}
+
+  @media(max-width:760px){
+    .about-grid{grid-template-columns:1fr}
+    .nav-links{
+      display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;
+      background:rgba(7,11,22,.97);padding:20px;gap:18px;border-bottom:1px solid var(--border);
+    }
+    .nav-links.open{display:flex}
+    .burger{display:block}
+    .hero{padding:130px 0 70px}
+    section{padding:60px 0}
+    .stat{min-width:130px;padding:16px 20px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-inner">
+    <a class="logo" href="#top">Yash<span>.</span>dev</a>
+    <button class="burger" id="burger" aria-label="Menu">☰</button>
+    <div class="nav-links" id="navLinks">
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="https://github.com/CoolYash210" target="_blank" rel="noopener">GitHub</a>
+      <a class="nav-cta" href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="badge">● Open to internships &amp; opportunities</span>
+    <h1>Hi, I'm <span class="grad">Yash Sharma</span></h1>
+    <div class="role">BCA (AI &amp; ML) Student · <b>Aspiring Software Engineer</b></div>
+    <p class="lead">I build browser games, practical web apps and AI automations — and I ship them live.
+      Based in Delhi, India, learning by building one real project at a time.</p>
+    <div class="hero-btns">
+      <a class="btn btn-primary" href="#projects">View My Projects ↓</a>
+      <a class="btn btn-ghost" href="https://github.com/CoolYash210" target="_blank" rel="noopener">GitHub Profile</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><b data-count="7">0</b><span>Live Projects</span></div>
+      <div class="stat"><b data-count="4">0</b><span>Browser Games</span></div>
+      <div class="stat"><b data-count="5">0</b><span>Core Skills</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">About Me</div>
+      <h2>Learning by building</h2>
+    </div>
+    <div class="about-grid">
+      <div class="card reveal">
+        <h3>👋 Who I am</h3>
+        <p>I'm Yash, a BCA student specialising in Artificial Intelligence &amp; Machine Learning,
+          working towards a career as a software engineer in the IT industry.</p>
+        <p>Instead of only studying theory, I build and publish real things: playable HTML5 games,
+          everyday web apps like a study planner and expense tracker, and AI-powered automations
+          with n8n. Every project below is live — click and try it.</p>
+        <p>My goal is simple: strong fundamentals in programming, data structures and ML,
+          proven by a portfolio of shipped work.</p>
+      </div>
+      <div class="card reveal">
+        <h3>📌 Quick facts</h3>
+        <ul class="fact-list">
+          <li><span>Name</span><b>Yash Sharma</b></li>
+          <li><span>Location</span><b>Delhi, India</b></li>
+          <li><span>Education</span><b>BCA (AI &amp; ML)</b></li>
+          <li><span>Focus</span><b>Software Engineering</b></li>
+          <li><span>Interests</span><b>Games · AI · Automation</b></li>
+          <li><span>Currently</span><b>Building &amp; learning daily</b></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Skills</div>
+      <h2>What I work with</h2>
+      <p>Tools I use to design, build and ship projects end to end.</p>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <div class="skill-icon">🟨</div>
+        <h3>JavaScript</h3>
+        <p>Interactive web apps and games with vanilla JS — DOM, Canvas, localStorage and APIs.</p>
+        <div class="tags"><span class="tag">ES6+</span><span class="tag">Canvas</span><span class="tag">REST APIs</span></div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">🐍</div>
+        <h3>Python</h3>
+        <p>Scripting, automation and the foundation for my AI &amp; ML learning path.</p>
+        <div class="tags"><span class="tag">Automation</span><span class="tag">Problem Solving</span></div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">📱</div>
+        <h3>Kotlin</h3>
+        <p>Android app development — built a complete pose-guide app project in Kotlin.</p>
+        <div class="tags"><span class="tag">Android</span><span class="tag">Mobile UI</span></div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">🔗</div>
+        <h3>n8n Automation</h3>
+        <p>Workflow automation connecting apps and AI — templates, triggers and integrations.</p>
+        <div class="tags"><span class="tag">Workflows</span><span class="tag">Integrations</span></div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">🤖</div>
+        <h3>AI Tools</h3>
+        <p>Building with modern AI tools and APIs; studying ML fundamentals in my degree.</p>
+        <div class="tags"><span class="tag">Prompting</span><span class="tag">ML Basics</span></div>
+      </div>
+      <div class="skill-card reveal">
+        <div class="skill-icon">🌐</div>
+        <h3>HTML &amp; CSS</h3>
+        <p>Responsive, mobile-first interfaces with modern CSS — no frameworks needed.</p>
+        <div class="tags"><span class="tag">Responsive</span><span class="tag">UI Design</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="kicker">Projects</div>
+      <h2>Things I've built &amp; shipped</h2>
+      <p>Every project is live on GitHub Pages. Tap “Live Demo” and use it right in your browser.</p>
+    </div>
+    <div class="projects-grid">
+
+      <article class="project reveal">
+        <div class="emoji">🎮</div>
+        <h3>Browser Games Collection</h3>
+        <p>Four original HTML5 games in one hub: Gravity Bloom, Void Survivor, Emberfall Survival
+          and Prism Dash — canvas gameplay, waves, upgrades and touch controls.</p>
+        <div class="tags"><span class="tag">JavaScript</span><span class="tag">Canvas</span><span class="tag">Game Dev</span></div>
+        <div class="project-links">
+          <a class="live" href="https://coolyash210.github.io/gravity-bloom/games/" target="_blank" rel="noopener">▶ Live Demo</a>
+          <a href="https://github.com/CoolYash210/gravity-bloom" target="_blank" rel="noopener">Code</a>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <div class="emoji">📚</div>
+        <h3>Study Planner</h3>
+        <p>Task planner for students: subjects, due dates, priorities, progress tracking and
+          overdue badges — saved automatically in the browser.</p>
+        <div class="tags"><span class="tag">JavaScript</span><span class="tag">localStorage</span></div>
+        <div class="project-links">
+          <a class="live" href="https://coolyash210.github.io/study-planner/" target="_blank" rel="noopener">▶ Live Demo</a>
+          <a href="https://github.com/CoolYash210/study-planner" target="_blank" rel="noopener">Code</a>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <div class="emoji">💰</div>
+        <h3>Expense Tracker</h3>
+        <p>Track income and expenses in ₹ with category summaries, filters and CSV export.
+          Clean dashboard, works fully offline.</p>
+        <div class="tags"><span class="tag">JavaScript</span><span class="tag">Data Viz</span></div>
+        <div class="project-links">
+          <a class="live" href="https://coolyash210.github.io/expense-tracker/" target="_blank" rel="noopener">▶ Live Demo</a>
+          <a href="https://github.com/CoolYash210/expense-tracker" target="_blank" rel="noopener">Code</a>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <div class="emoji">🍅</div>
+        <h3>Pomodoro Focus Timer</h3>
+        <p>25/5/15 focus timer with progress ring, session stats, task name and sound alerts —
+          built for deep-study sessions.</p>
+        <div class="tags"><span class="tag">JavaScript</span><span class="tag">WebAudio</span></div>
+        <div class="project-links">
+          <a class="live" href="https://coolyash210.github.io/pomodoro-focus/" target="_blank" rel="noopener">▶ Live Demo</a>
+          <a href="https://github.com/CoolYash210/pomodoro-focus" target="_blank" rel="noopener">Code</a>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <div class="emoji">🌦️</div>
+        <h3>Weather App</h3>
+        <p>Live weather for any city with search suggestions, hourly strip and 5-day forecast
+          using the Open-Meteo API — no API key needed.</p>
+        <div class="tags"><span class="tag">JavaScript</span><span class="tag">REST API</span></div>
+        <div class="project-links">
+          <a class="live" href="https://coolyash210.github.io/weather-app/" target="_blank" rel="noopener">▶ Live Demo</a>
+          <a href="https://github.com/CoolYash210/weather-app" target="_blank" rel="noopener">Code</a>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <div class="emoji">🗒️</div>
+        <h3>Quick Notes</h3>
+        <p>Fast notes app with search, pinning, colour labels and word count —
+          everything stored locally in your browser.</p>
+        <div class="tags"><span class="tag">JavaScript</span><span class="tag">localStorage</span></div>
+        <div class="project-links">
+          <a class="live" href="https://coolyash210.github.io/notes-app/" target="_blank" rel="noopener">▶ Live Demo</a>
+          <a href="https://github.com/CoolYash210/notes-app" target="_blank" rel="noopener">Code</a>
+        </div>
+      </article>
+
+      <article class="project reveal">
+        <div class="emoji">🐍</div>
+        <h3>Neon Snake</h3>
+        <p>The classic snake game, neon edition: keyboard, swipe and on-screen D-pad controls,
+          rising speed and persistent best score.</p>
+        <div class="tags"><span class="tag">JavaScript</span><span class="tag">Canvas</span><span class="tag">Game Dev</span></div>
+        <div class="project-links">
+          <a class="live" href="https://coolyash210.github.io/snake-game/" target="_blank" rel="noopener">▶ Live Demo</a>
+          <a href="https://github.com/CoolYash210/snake-game" target="_blank" rel="noopener">Code</a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-box reveal">
+      <h2>Let's connect 🤝</h2>
+      <p>I'm looking for internships and opportunities where I can grow as a software engineer.
+        Check my code on GitHub or connect with me on LinkedIn.</p>
+      <div class="contact-btns">
+        <a class="btn btn-primary" href="https://github.com/CoolYash210" target="_blank" rel="noopener">🐙 GitHub</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/yash-sharma-customer-support/" target="_blank" rel="noopener">💼 LinkedIn</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    © <span id="year"></span> <b>Yash Sharma</b> · Delhi, India · Built with HTML, CSS &amp; JavaScript
+  </div>
+</footer>
+
+<script>
+'use strict';
+// Mobile nav toggle
+var burger = document.getElementById('burger');
+var navLinks = document.getElementById('navLinks');
+burger.addEventListener('click', function () {
+  navLinks.classList.toggle('open');
+});
+navLinks.addEventListener('click', function (e) {
+  if (e.target.tagName === 'A') navLinks.classList.remove('open');
+});
+
+// Scroll-reveal animations
+var revealEls = document.querySelectorAll('.reveal');
+if ('IntersectionObserver' in window) {
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(function (el) { io.observe(el); });
+} else {
+  revealEls.forEach(function (el) { el.classList.add('visible'); });
+}
+
+// Animated hero counters
+function animateCount(el) {
+  var target = parseInt(el.getAttribute('data-count'), 10) || 0;
+  var start = null, duration = 1100;
+  function step(ts) {
+    if (!start) start = ts;
+    var p = Math.min((ts - start) / duration, 1);
+    el.textContent = Math.round(target * p) + (p === 1 ? '+' : '');
+    if (p < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+document.querySelectorAll('[data-count]').forEach(animateCount);
+
+// Footer year
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
