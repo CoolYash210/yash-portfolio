@@ -3,41 +3,34 @@
 Personal portfolio website of **Yash Sharma**, BCA (AI & ML) student and aspiring
 software engineer from Delhi, India.
 
-## 🔗 Live Projects Featured
+🔗 **Live:** https://coolyash210.github.io/yash-portfolio/
 
-- 🎮 [Browser Games Collection](https://coolyash210.github.io/gravity-bloom/games/) — Gravity Bloom, Void Survivor, Emberfall Survival, Prism Dash
-- 📚 [Study Planner](https://coolyash210.github.io/study-planner/)
-- 💰 [Expense Tracker](https://coolyash210.github.io/expense-tracker/)
-- 🍅 [Pomodoro Focus Timer](https://coolyash210.github.io/pomodoro-focus/)
-- 🌦️ [Weather App](https://coolyash210.github.io/weather-app/)
-- 🗒️ [Quick Notes](https://coolyash210.github.io/notes-app/)
-- 🐍 [Neon Snake](https://coolyash210.github.io/snake-game/)
+## ✨ Sections
 
-## ✨ Features
-
-- Hero section with animated stats counters
-- About section with quick facts
-- Skills grid — JavaScript, Python, Kotlin, n8n Automation, AI Tools, HTML & CSS
-- Projects grid with live-demo and source-code links for every project
-- Contact section linking GitHub
-- Scroll-reveal animations (IntersectionObserver), smooth scrolling
-- Dark modern theme, fully mobile responsive with hamburger nav
-- Respects `prefers-reduced-motion`
-- Zero dependencies — one single HTML file
-
-## 🚀 How to Run
-
-Just open `index.html` in any browser. No build step, no server needed.
-
-To publish with GitHub Pages: push this repo, then enable
-**Settings → Pages → Deploy from branch `main`, folder `/ (root)`**.
+- **Hero** — typing-role animation, animated stat counters, Play ArcadeHub CTA
+- **About** — story + quick facts (Delhi, BCA AI & ML, goal: Software Engineer)
+- **Skills** — JavaScript, HTML/CSS, Python, AI tools & n8n, Firebase, Android,
+  Luau/Roblox, Git & GitHub, with animated skill bars
+- **Featured work** — 🎮 ArcadeHub (5 games + leaderboard), 💼 WorkHub (8 apps),
+  🌸 Gravity Bloom (CrazyGames submission), 🍎 Fruit Seas Roblox kit
+- **Projects** — 9 live projects with demo + source links: Resume Analyzer,
+  Study Planner, Expense Tracker, Pomodoro Focus, Weather App, Quick Notes,
+  DSA Tracker, Neon Snake, and this portfolio
+- **Journey** — timeline from first game to platform builder
+- **Contact** — GitHub, LinkedIn, and Play-my-games buttons
 
 ## 🛠️ Tech
 
-- HTML5 (semantic sections, meta description for SEO)
-- CSS3 (custom properties, gradients, grid, media queries, animations)
-- Vanilla JavaScript (nav toggle, scroll reveal, counters)
+- Single-file HTML/CSS/vanilla JS — zero dependencies, no build step
+- Dark modern theme, scroll-reveal animations, mobile responsive + hamburger nav
+- Respects `prefers-reduced-motion`
+
+## 🚀 Run
+
+Open `index.html` in any browser. Published via GitHub Pages from `main` / root.
 
 ## 📬 Connect
 
 - GitHub: https://github.com/CoolYash210
+- Games: https://coolyash210.github.io/gravity-bloom/games/
+- LinkedIn: https://www.linkedin.com/in/yash-sharma-customer-support/
