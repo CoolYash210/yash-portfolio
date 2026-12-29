@@ -10,6 +10,7 @@
 <meta property="og:title" content="Yash Sharma, Aspiring Software Engineer">
 <meta property="og:description" content="I build browser games, web apps & AI automations. Play ArcadeHub, explore my projects.">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://coolyash210.github.io/yash-portfolio/favicon.svg">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <style>
 :root{--bg:#060913;--bg2:#0a0f1f;--card:#0f1730;--card2:#131e3d;--text:#eef2ff;--muted:#a5b4d4;--a:#38bdf8;--b:#2dd4bf;--c:#34d399;--d:#fbbf24;--border:rgba(148,178,255,.16);--r:12px}
@@ -22,7 +23,7 @@ nav{position:fixed;inset:0 0 auto 0;z-index:60;background:rgba(6,9,19,.74);backd
 .nav-links{display:flex;gap:26px;align-items:center}.nav-links a{color:var(--muted);font-weight:700;font-size:15px;transition:.2s}.nav-links a:hover{color:var(--text)}
 .nav-cta{background:var(--a);color:#06202e!important;padding:9px 18px;border-radius:8px}
 .burger{display:none;background:none;border:1px solid var(--border);color:var(--text);font-size:20px;border-radius:10px;padding:5px 12px;cursor:pointer}
-section{padding:96px 0 30px}
+section{padding:96px 0 30px;scroll-margin-top:72px}
 .kicker{color:var(--c);font-weight:800;letter-spacing:.16em;text-transform:uppercase;font-size:13px;margin-bottom:10px}
 h2{font-size:clamp(30px,4.5vw,44px);font-weight:900;line-height:1.15;margin-bottom:14px}
 h2 em{font-style:normal;color:var(--a)}
@@ -89,7 +90,7 @@ footer{border-top:1px solid var(--border);padding:28px 0;color:var(--muted);font
 <body>
 <nav><div class="wrap nav-in">
 <a class="logo" href="#top">Yash<span>.</span>dev</a>
-<button class="burger" id="burger" aria-label="Menu">Menu</button>
+<button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">Menu</button>
 <div class="nav-links" id="navLinks">
 <a href="#about">About</a><a href="#skills">Skills</a><a href="#featured">Featured</a><a href="#projects">Projects</a><a href="#journey">Journey</a>
 <a class="nav-cta" href="#contact">Contact</a>
@@ -99,14 +100,14 @@ footer{border-top:1px solid var(--border);padding:28px 0;color:var(--muted);font
 <div class="badge"><span class="dot"></span> Open to internships &amp; collaborations</div>
 <h1>Yash Sharma.<br><span class="grad">Browser games and web apps, built and shipped from Delhi.</span></h1>
 <div class="role">BCA (AI &amp; ML) student, aspiring software engineer</div>
-<p class="lead">BCA (AI and ML) student in Delhi. I built ArcadeHub (8 games with Google sign-in and leaderboards), WorkHub (8 productivity apps), Candy Pop Mania (a 10,000 level match-3 Android game), and 9 live projects on GitHub Pages. Every link below opens a working project.</p>
+<p class="lead">BCA (AI and ML) student in Delhi. I built ArcadeHub (9 games with Google sign-in and leaderboards), WorkHub (8 productivity apps), Candy Pop Mania (a 10,000 level match-3 Android game), and 9 live projects on GitHub Pages. Every link below opens a working project.</p>
 <div class="btns">
 <a class="btn primary" href="https://coolyash210.github.io/gravity-bloom/games/neon-racer/?v=41" target="_blank" rel="noopener">Play Neon Racer</a>
 <a class="btn" href="#projects">View Projects</a>
 <a class="btn" href="https://github.com/CoolYash210" target="_blank" rel="noopener">GitHub</a>
 </div>
 <div class="stats">
-<div class="stat"><b>9</b><span>Games built (8 in ArcadeHub, 1 Android)</span></div>
+<div class="stat"><b>10</b><span>Games built (9 in ArcadeHub, 1 Android)</span></div>
 <div class="stat"><b>9</b><span>Live GitHub projects</span></div>
 <div class="stat"><b>3</b><span>Android apps shipped</span></div>
 <div class="stat"><b>10,000</b><span>Levels in Candy Pop Mania</span></div>
@@ -146,7 +147,7 @@ footer{border-top:1px solid var(--border);padding:28px 0;color:var(--muted);font
 <p class="sub reveal">The projects I'm most proud of, platforms and games, not just demos.</p>
 <div class="feat">
 <article class="fcard reveal"><div class="ic">AH</div><h3>ArcadeHub</h3>
-<p>My own games platform: 8 original games (Gravity Bloom, Void Survivor, Emberfall Survival, Prism Dash, Music Tiles, Dancing Ball, Neon Racer, Neon Snake) with Google sign-in, cloud saves, per-game leaderboards, a most-time-played board, themes, and English/Hinglish UI. Also ships as an Android app.</p>
+<p>My own games platform: 9 original games (Gravity Bloom, Void Survivor, Emberfall Survival, Prism Dash, Music Tiles, Dancing Ball, Neon Racer, Sky Runner 3D, Neon Snake) with Google sign-in, cloud saves, per-game leaderboards, a most-time-played board, themes, and English/Hinglish UI. Also ships as an Android app.</p>
 <div class="tags"><span class="tag">JavaScript</span><span class="tag">Firebase</span><span class="tag">Firestore</span><span class="tag green">Live</span></div>
 <div class="links"><a href="https://coolyash210.github.io/gravity-bloom/games/neon-racer/?v=41" target="_blank" rel="noopener">Play newest game</a><a href="https://github.com/CoolYash210/gravity-bloom" target="_blank" rel="noopener">Source</a></div></article>
 
@@ -170,6 +171,8 @@ footer{border-top:1px solid var(--border);padding:28px 0;color:var(--muted);font
 <div class="kicker reveal">Projects</div>
 <h2 class="reveal">More things I've <em>shipped</em></h2>
 <p class="sub reveal">Every project is live on GitHub Pages, open one and use it right now.</p>
+<input id="projectSearch" type="search" placeholder="🔍 Search projects…" aria-label="Search projects" style="width:100%;max-width:420px;padding:13px 16px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font-size:16px;margin-bottom:20px;outline:none">
+<p id="projectNoResults" style="display:none;color:var(--muted);margin-bottom:20px">No projects match that search.</p>
 <div class="grid" id="projectGrid"><div class="skel" aria-hidden="true"></div><div class="skel" aria-hidden="true"></div><div class="skel" aria-hidden="true"></div></div>
 </div></section>
 
@@ -179,7 +182,7 @@ footer{border-top:1px solid var(--border);padding:28px 0;color:var(--muted);font
 <p class="sub reveal">Short version: curiosity → code → shipped products.</p>
 <div class="tl">
 <div class="reveal"><span>2026 · Now</span><b>BCA (AI &amp; ML) + building in public</b><p>Started my BCA with an AI &amp; ML specialisation while shipping games and apps every week, ArcadeHub, WorkHub, Fruit Seas, and a CrazyGames submission.</p></div>
-<div class="reveal"><span>2026</span><b>From one game to a platform</b><p>Gravity Bloom grew into ArcadeHub: eight games, Firebase sign-in, cloud saves and leaderboards, plus Android builds of both hubs, tested on real phones with real player feedback.</p></div>
+<div class="reveal"><span>2026</span><b>From one game to a platform</b><p>Gravity Bloom grew into ArcadeHub: nine games, Firebase sign-in, cloud saves and leaderboards, plus Android builds of both hubs, tested on real phones with real player feedback.</p></div>
 <div class="reveal"><span>2026</span><b>AI automation &amp; digital products</b><p>Built n8n automation workflows and published digital products, an AI automation template pack and a prompt library for office work.</p></div>
 <div class="reveal"><span>Next</span><b>Deepen AI/ML, earn certifications</b><p>Working through Google and Kaggle AI/ML certifications alongside my degree, and aiming for my first software internship.</p></div>
 </div></div></section>
@@ -199,7 +202,8 @@ footer{border-top:1px solid var(--border);padding:28px 0;color:var(--muted);font
 <script>
 document.getElementById('yr').textContent=new Date().getFullYear();
 const burger=document.getElementById('burger'),navLinks=document.getElementById('navLinks');
-burger.onclick=()=>navLinks.classList.toggle('open');
+burger.onclick=()=>{const open=navLinks.classList.toggle('open');burger.setAttribute('aria-expanded',open)};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){navLinks.classList.remove('open');burger.setAttribute('aria-expanded','false')}});
 navLinks.querySelectorAll('a').forEach(a=>a.onclick=()=>navLinks.classList.remove('open'));
 const skills=[
 ['JS','JavaScript','Games, hubs and apps, canvas engines, DOM apps, Firebase.'],
@@ -224,10 +228,14 @@ P('DSA','DSA Tracker','Track data-structures & algorithms practice topic by topi
 P('NS','Neon Snake','The classic snake game, rebuilt neon: smooth controls, speed levels and best-score saving.',['Game','Canvas'],'snake-game'),
 P('YP','This Portfolio','The site you are reading, one HTML file, no frameworks.',['HTML/CSS/JS','Design'],'yash-portfolio')];
 document.getElementById('projectGrid').innerHTML=projects.map(p=>
-`<article class="card reveal"><div class="ic">${p.ic}</div><h3>${p.name}</h3><p>${p.desc}</p>
+`<article class="card reveal" data-search="${(p.name+' '+p.desc+' '+p.tags.join(' ')).toLowerCase()}"><div class="ic">${p.ic}</div><h3>${p.name}</h3><p>${p.desc}</p>
 <div class="tags">${p.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
 <div class="links"><a href="https://coolyash210.github.io/${p.slug}/" target="_blank" rel="noopener">Live demo</a>
 <a href="https://github.com/CoolYash210/${p.slug}" target="_blank" rel="noopener">Source</a></div></article>`).join('');
+document.getElementById('projectSearch').addEventListener('input',e=>{
+const q=e.target.value.trim().toLowerCase();let shown=0;
+document.querySelectorAll('#projectGrid .card').forEach(c=>{const hit=!q||c.dataset.search.includes(q);c.style.display=hit?'':'none';if(hit)shown++});
+document.getElementById('projectNoResults').style.display=shown?'none':'block';});
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');
 
 
